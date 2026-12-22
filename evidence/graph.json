@@ -1,0 +1,312 @@
+{
+  "crosswalk": [
+    {
+      "alias": "NX-17",
+      "id": "X01",
+      "part": "P204",
+      "supplier": "VN-2"
+    },
+    {
+      "alias": "NX-17",
+      "id": "X02",
+      "part": "P777",
+      "supplier": "VN-9"
+    },
+    {
+      "alias": "BR-42",
+      "id": "X03",
+      "part": "P305",
+      "supplier": "VN-8"
+    },
+    {
+      "alias": "R-04",
+      "id": "X04",
+      "part": "P204",
+      "supplier": "VN-2"
+    },
+    {
+      "alias": "R-04",
+      "id": "X05",
+      "part": "P205",
+      "supplier": "VN-2"
+    }
+  ],
+  "links": [
+    {
+      "child": "P204",
+      "id": "B01",
+      "parent": "A10"
+    },
+    {
+      "child": "P204",
+      "id": "B02",
+      "parent": "A20"
+    },
+    {
+      "child": "P305",
+      "id": "B03",
+      "parent": "A30"
+    },
+    {
+      "child": "P777",
+      "id": "B04",
+      "parent": "A40"
+    },
+    {
+      "child": "P205",
+      "id": "B05",
+      "parent": "A40"
+    },
+    {
+      "child": "A10",
+      "id": "B06",
+      "parent": "K10"
+    },
+    {
+      "child": "A10",
+      "id": "B07",
+      "parent": "K20"
+    },
+    {
+      "child": "A20",
+      "id": "B08",
+      "parent": "K20"
+    },
+    {
+      "child": "A20",
+      "id": "B09",
+      "parent": "K30"
+    },
+    {
+      "child": "A30",
+      "id": "B10",
+      "parent": "K20"
+    },
+    {
+      "child": "A30",
+      "id": "B11",
+      "parent": "K40"
+    },
+    {
+      "child": "A40",
+      "id": "B12",
+      "parent": "K50"
+    }
+  ],
+  "nodes": {
+    "A10": {
+      "id": "A10",
+      "name": "Pump head",
+      "owner": "Hydraulics",
+      "type": "Assembly"
+    },
+    "A20": {
+      "id": "A20",
+      "name": "Valve block",
+      "owner": "Controls",
+      "type": "Assembly"
+    },
+    "A30": {
+      "id": "A30",
+      "name": "Drive unit",
+      "owner": "Drives",
+      "type": "Assembly"
+    },
+    "A40": {
+      "id": "A40",
+      "name": "Compressor",
+      "owner": "Drives",
+      "type": "Assembly"
+    },
+    "K10": {
+      "id": "K10",
+      "name": "Process pump",
+      "owner": "Pump team",
+      "type": "Product"
+    },
+    "K20": {
+      "id": "K20",
+      "name": "Mixing skid",
+      "owner": "Process team",
+      "type": "Product"
+    },
+    "K30": {
+      "id": "K30",
+      "name": "Cooling skid",
+      "owner": "Thermal team",
+      "type": "Product"
+    },
+    "K40": {
+      "id": "K40",
+      "name": "Air module",
+      "owner": "Air team",
+      "type": "Product"
+    },
+    "K50": {
+      "id": "K50",
+      "name": "Test stand",
+      "owner": "Lab team",
+      "type": "Product"
+    },
+    "P204": {
+      "id": "P204",
+      "name": "Seal ring",
+      "owner": "Materials",
+      "type": "Part"
+    },
+    "P205": {
+      "id": "P205",
+      "name": "Backup ring",
+      "owner": "Materials",
+      "type": "Part"
+    },
+    "P305": {
+      "id": "P305",
+      "name": "Bearing",
+      "owner": "Mechanics",
+      "type": "Part"
+    },
+    "P777": {
+      "id": "P777",
+      "name": "Spacer",
+      "owner": "Mechanics",
+      "type": "Part"
+    }
+  },
+  "notices": [
+    {
+      "alias": "NX-17",
+      "description": "The supplier will change the seal material on all new deliveries. Identify products and open order lines that need engineering review.",
+      "effective": "2027-03-01",
+      "id": "EC-017",
+      "supplier": "VN-2",
+      "title": "Seal compound revision"
+    },
+    {
+      "alias": "BR-42",
+      "description": "The supplier is changing the surface finish. Find open deliveries and assign a product owner to check the revision.",
+      "effective": "2027-03-12",
+      "id": "EC-024",
+      "supplier": "VN-8",
+      "title": "Bearing finish revision"
+    },
+    {
+      "alias": "R-04",
+      "description": "One supplier code appears against two internal part numbers. Request a drawing revision before assigning any orders.",
+      "effective": "2027-03-01",
+      "id": "EC-031",
+      "supplier": "VN-2",
+      "title": "Unclear ring reference"
+    }
+  ],
+  "orders": [
+    {
+      "due": "2027-03-01",
+      "line": "L01",
+      "order": "SO-108",
+      "product": "K10",
+      "status": "open",
+      "unit_eur": 4200,
+      "units": 3
+    },
+    {
+      "due": "2027-03-04",
+      "line": "L02",
+      "order": "SO-109",
+      "product": "K20",
+      "status": "open",
+      "unit_eur": 18500,
+      "units": 2
+    },
+    {
+      "due": "2027-03-11",
+      "line": "L03",
+      "order": "SO-110",
+      "product": "K30",
+      "status": "open",
+      "unit_eur": 23400,
+      "units": 1
+    },
+    {
+      "due": "2027-03-18",
+      "line": "L04",
+      "order": "SO-111",
+      "product": "K10",
+      "status": "open",
+      "unit_eur": 4200,
+      "units": 4
+    },
+    {
+      "due": "2027-03-25",
+      "line": "L05",
+      "order": "SO-112",
+      "product": "K20",
+      "status": "open",
+      "unit_eur": 18500,
+      "units": 1
+    },
+    {
+      "due": "2027-04-04",
+      "line": "L06",
+      "order": "SO-112",
+      "product": "K30",
+      "status": "open",
+      "unit_eur": 23400,
+      "units": 2
+    },
+    {
+      "due": "2027-02-25",
+      "line": "L07",
+      "order": "SO-113",
+      "product": "K30",
+      "status": "open",
+      "unit_eur": 23400,
+      "units": 5
+    },
+    {
+      "due": "2027-03-23",
+      "line": "L08",
+      "order": "SO-114",
+      "product": "K20",
+      "status": "cancelled",
+      "unit_eur": 18500,
+      "units": 8
+    },
+    {
+      "due": "2027-03-15",
+      "line": "L09",
+      "order": "SO-115",
+      "product": "K10",
+      "status": "shipped",
+      "unit_eur": 4200,
+      "units": 2
+    },
+    {
+      "due": "2027-03-19",
+      "line": "L10",
+      "order": "SO-116",
+      "product": "K40",
+      "status": "open",
+      "unit_eur": 9000,
+      "units": 2
+    },
+    {
+      "due": "2027-04-12",
+      "line": "L11",
+      "order": "SO-117",
+      "product": "K50",
+      "status": "open",
+      "unit_eur": 7000,
+      "units": 2
+    },
+    {
+      "due": "2027-03-12",
+      "line": "L12",
+      "order": "SO-118",
+      "product": "K40",
+      "status": "open",
+      "unit_eur": 9000,
+      "units": 1
+    }
+  ]
+}

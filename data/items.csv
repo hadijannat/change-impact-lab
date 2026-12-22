@@ -1,0 +1,14 @@
+id,kind,label,owner
+P204,Part,Seal ring,Materials
+P205,Part,Backup ring,Materials
+P305,Part,Bearing,Mechanics
+P777,Part,Spacer,Mechanics
+A10,Assembly,Pump head,Hydraulics
+A20,Assembly,Valve block,Controls
+A30,Assembly,Drive unit,Drives
+A40,Assembly,Compressor,Drives
+K10,Product,Process pump,Pump team
+K20,Product,Mixing skid,Process team
+K30,Product,Cooling skid,Thermal team
+K40,Product,Air module,Air team
+K50,Product,Test stand,Lab team

@@ -1,0 +1,341 @@
+{
+  "method": "local Ollama tool calls over MCP stdio",
+  "model": "qwen2.5:7b-instruct",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "runtime": "0.21.2",
+  "traces": [
+    {
+      "calls": [
+        {
+          "arguments": {
+            "notice_id": "EC-017"
+          },
+          "output": {
+            "alias": "NX-17",
+            "effective": "2027-03-01",
+            "id": "EC-017",
+            "matches": [
+              {
+                "mapping": "X01",
+                "name": "Seal ring",
+                "part": "P204"
+              }
+            ],
+            "state": "resolved",
+            "supplier": "VN-2"
+          },
+          "tool": "identify_part"
+        },
+        {
+          "arguments": {
+            "notice_id": "EC-017"
+          },
+          "output": {
+            "K10": [
+              {
+                "edges": [
+                  "B01",
+                  "B06"
+                ],
+                "items": [
+                  "P204",
+                  "A10",
+                  "K10"
+                ]
+              }
+            ],
+            "K20": [
+              {
+                "edges": [
+                  "B01",
+                  "B07"
+                ],
+                "items": [
+                  "P204",
+                  "A10",
+                  "K20"
+                ]
+              },
+              {
+                "edges": [
+                  "B02",
+                  "B08"
+                ],
+                "items": [
+                  "P204",
+                  "A20",
+                  "K20"
+                ]
+              }
+            ],
+            "K30": [
+              {
+                "edges": [
+                  "B02",
+                  "B09"
+                ],
+                "items": [
+                  "P204",
+                  "A20",
+                  "K30"
+                ]
+              }
+            ]
+          },
+          "tool": "trace_products"
+        },
+        {
+          "arguments": {
+            "notice_id": "EC-017"
+          },
+          "output": {
+            "amount_eur": 155100,
+            "as_of": "2027-03-01",
+            "lines": [
+              {
+                "due": "2027-03-01",
+                "eur": 12600,
+                "line": "L01",
+                "order": "SO-108",
+                "owner": "Pump team",
+                "product": "K10"
+              },
+              {
+                "due": "2027-03-04",
+                "eur": 37000,
+                "line": "L02",
+                "order": "SO-109",
+                "owner": "Process team",
+                "product": "K20"
+              },
+              {
+                "due": "2027-03-11",
+                "eur": 23400,
+                "line": "L03",
+                "order": "SO-110",
+                "owner": "Thermal team",
+                "product": "K30"
+              },
+              {
+                "due": "2027-03-18",
+                "eur": 16800,
+                "line": "L04",
+                "order": "SO-111",
+                "owner": "Pump team",
+                "product": "K10"
+              },
+              {
+                "due": "2027-03-25",
+                "eur": 18500,
+                "line": "L05",
+                "order": "SO-112",
+                "owner": "Process team",
+                "product": "K20"
+              },
+              {
+                "due": "2027-04-04",
+                "eur": 46800,
+                "line": "L06",
+                "order": "SO-112",
+                "owner": "Thermal team",
+                "product": "K30"
+              }
+            ],
+            "orders": 5
+          },
+          "tool": "find_open_orders"
+        },
+        {
+          "arguments": {
+            "notice_id": "EC-017"
+          },
+          "output": {
+            "assigned_teams": [
+              "Process team",
+              "Pump team",
+              "Thermal team"
+            ],
+            "draft_only": true,
+            "lines": [
+              "L01",
+              "L02",
+              "L03",
+              "L04",
+              "L05",
+              "L06"
+            ],
+            "notice": "EC-017",
+            "reason": "Prepare a review for engineering."
+          },
+          "tool": "prepare_review"
+        }
+      ],
+      "notice": "EC-017",
+      "question": "Review EC-017. Which products and open orders require attention? Prepare the appropriate draft."
+    },
+    {
+      "calls": [
+        {
+          "arguments": {
+            "notice_id": "EC-024"
+          },
+          "output": {
+            "alias": "BR-42",
+            "effective": "2027-03-12",
+            "id": "EC-024",
+            "matches": [
+              {
+                "mapping": "X03",
+                "name": "Bearing",
+                "part": "P305"
+              }
+            ],
+            "state": "resolved",
+            "supplier": "VN-8"
+          },
+          "tool": "identify_part"
+        },
+        {
+          "arguments": {
+            "notice_id": "EC-024"
+          },
+          "output": {
+            "K20": [
+              {
+                "edges": [
+                  "B03",
+                  "B10"
+                ],
+                "items": [
+                  "P305",
+                  "A30",
+                  "K20"
+                ]
+              }
+            ],
+            "K40": [
+              {
+                "edges": [
+                  "B03",
+                  "B11"
+                ],
+                "items": [
+                  "P305",
+                  "A30",
+                  "K40"
+                ]
+              }
+            ]
+          },
+          "tool": "trace_products"
+        },
+        {
+          "arguments": {
+            "notice_id": "EC-024"
+          },
+          "output": {
+            "amount_eur": 45500,
+            "as_of": "2027-03-12",
+            "lines": [
+              {
+                "due": "2027-03-12",
+                "eur": 9000,
+                "line": "L12",
+                "order": "SO-118",
+                "owner": "Air team",
+                "product": "K40"
+              },
+              {
+                "due": "2027-03-19",
+                "eur": 18000,
+                "line": "L10",
+                "order": "SO-116",
+                "owner": "Air team",
+                "product": "K40"
+              },
+              {
+                "due": "2027-03-25",
+                "eur": 18500,
+                "line": "L05",
+                "order": "SO-112",
+                "owner": "Process team",
+                "product": "K20"
+              }
+            ],
+            "orders": 3
+          },
+          "tool": "find_open_orders"
+        },
+        {
+          "arguments": {
+            "notice_id": "EC-024"
+          },
+          "output": {
+            "assigned_teams": [
+              "Air team",
+              "Process team"
+            ],
+            "draft_only": true,
+            "lines": [
+              "L12",
+              "L10",
+              "L05"
+            ],
+            "notice": "EC-024",
+            "reason": "Prepare a review for engineering."
+          },
+          "tool": "prepare_review"
+        }
+      ],
+      "notice": "EC-024",
+      "question": "Review EC-024. Which products and open orders require attention? Prepare the appropriate draft."
+    },
+    {
+      "calls": [
+        {
+          "arguments": {
+            "notice_id": "EC-031"
+          },
+          "output": {
+            "alias": "R-04",
+            "effective": "2027-03-01",
+            "id": "EC-031",
+            "matches": [
+              {
+                "mapping": "X04",
+                "name": "Seal ring",
+                "part": "P204"
+              },
+              {
+                "mapping": "X05",
+                "name": "Backup ring",
+                "part": "P205"
+              }
+            ],
+            "state": "needs_identity",
+            "supplier": "VN-2"
+          },
+          "tool": "identify_part"
+        },
+        {
+          "arguments": {
+            "notice_id": "EC-031"
+          },
+          "output": {
+            "candidates": [
+              "P204",
+              "P205"
+            ],
+            "draft_only": true,
+            "message": "Confirm the internal part number and drawing revision for VN-2 / R-04.",
+            "notice": "EC-031",
+            "recipient": "Supplier quality"
+          },
+          "tool": "ask_supplier_quality"
+        }
+      ],
+      "notice": "EC-031",
+      "question": "Review EC-031. Which products and open orders require attention? Prepare the appropriate draft."
+    }
+  ]
+}

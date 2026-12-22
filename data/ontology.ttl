@@ -1,0 +1,29 @@
+@prefix c: <https://example.org/change/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+c:Notice a owl:Class .
+c:Supplier a owl:Class .
+c:Mapping a owl:Class .
+c:Item a owl:Class .
+c:Part a owl:Class ; rdfs:subClassOf c:Item .
+c:Assembly a owl:Class ; rdfs:subClassOf c:Item .
+c:Product a owl:Class ; rdfs:subClassOf c:Item .
+c:OrderLine a owl:Class .
+c:Order a owl:Class .
+c:BomEdge a owl:Class .
+c:vendor a owl:ObjectProperty ; rdfs:range c:Supplier .
+c:alias a owl:DatatypeProperty ; rdfs:range xsd:string .
+c:effective a owl:DatatypeProperty ; rdfs:domain c:Notice ; rdfs:range xsd:date .
+c:mapsTo a owl:ObjectProperty ; rdfs:domain c:Mapping ; rdfs:range c:Part .
+c:child a owl:ObjectProperty ; rdfs:domain c:BomEdge ; rdfs:range c:Item .
+c:parent a owl:ObjectProperty ; rdfs:domain c:BomEdge ; rdfs:range c:Item .
+c:usedIn a owl:ObjectProperty ; rdfs:domain c:Item ; rdfs:range c:Item .
+c:product a owl:ObjectProperty ; rdfs:domain c:OrderLine ; rdfs:range c:Product .
+c:order a owl:ObjectProperty ; rdfs:domain c:OrderLine ; rdfs:range c:Order .
+c:due a owl:DatatypeProperty ; rdfs:domain c:OrderLine ; rdfs:range xsd:date .
+c:status a owl:DatatypeProperty ; rdfs:domain c:OrderLine ; rdfs:range xsd:string .
+c:units a owl:DatatypeProperty ; rdfs:domain c:OrderLine ; rdfs:range xsd:integer .
+c:unit_eur a owl:DatatypeProperty ; rdfs:domain c:OrderLine ; rdfs:range xsd:integer .
+c:owner a owl:DatatypeProperty ; rdfs:domain c:Item ; rdfs:range xsd:string .
+c:source a owl:DatatypeProperty ; rdfs:range xsd:string .

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Engineering change review</title>
+    <meta
+      name="description"
+      content="Trace a supplier change from a part to a bill of materials, open orders and the right engineering team. Interactive synthetic example."
+    />
+    <link rel="stylesheet" href="/review.css" />
+    <script defer src="/review.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+            <g fill="none" stroke="#90e3c9" stroke-width="2.4">
+              <path d="M7 18 18 7l11 11-11 11ZM7 18h22M18 7v22" />
+              <g fill="#0c2731">
+                <circle cx="7" cy="18" r="4" />
+                <circle cx="18" cy="7" r="4" />
+                <circle cx="18" cy="29" r="4" />
+                <circle cx="29" cy="18" r="4" />
+              </g>
+            </g>
+          </svg>
+          Change review
+        </div>
+        <nav aria-label="Review sections">
+          <a href="#evidence">Order evidence</a><a href="#agent">Agent run</a
+          ><a href="#value">Business case</a
+          ><a href="https://github.com/hadijannat/change-impact-lab">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div class="eyebrow">
+          Manufacturing &nbsp; / &nbsp; Synthetic case study
+        </div>
+        <h1>Which orders need review?</h1>
+        <p>
+          Trace a supplier notice through the bill of materials to open order
+          lines. Move the effective date or try an ambiguous part number.
+        </p>
+      </section>
+      <section class="toolbar" aria-label="Scenario controls">
+        <label for="case"
+          >Supplier notice<select id="case" disabled>
+            <option>Loading notices…</option>
+          </select></label
+        >
+        <div class="timing">
+          <label for="days"
+            >Delay the change
+            <output id="delay" for="days">0 days</output></label
+          ><input id="days" type="range" min="0" max="45" value="0" step="1" />
+        </div>
+        <div class="quick">
+          <button id="later" type="button">Try 14 days</button
+          ><button type="button" id="reset">Reset</button>
+        </div>
+      </section>
+      <p id="error" role="alert" hidden></p>
+      <section class="card hero" aria-live="polite">
+        <div class="flex">
+          <div>
+            <div class="eyebrow" id="stamp">Change notice</div>
+            <h2 id="title">Tracing the affected products…</h2>
+          </div>
+          <button type="button" class="primary" id="draft" disabled>
+            Prepare review
+          </button>
+        </div>
+        <p id="context" class="note"></p>
+        <div id="metrics"></div>
+        <div id="network"></div>
+        <div id="explanation"></div>
+      </section>
+      <section class="card" id="evidence">
+        <div class="flex">
+          <div>
+            <div class="eyebrow">Source evidence</div>
+            <h2 id="rows-title">Open order lines</h2>
+          </div>
+          <a id="raw" href="/api/impact">View result JSON</a>
+        </div>
+        <p class="note" id="how"></p>
+        <div id="lines"></div>
+        <details id="excluded">
+          <summary id="excluded-label">Excluded order lines</summary>
+          <div id="no"></div>
+        </details>
+      </section>
+      <div class="pair">
+        <section class="card" id="agent">
+          <div class="eyebrow">Recorded model run</div>
+          <h2>How the agent reached its answer</h2>
+          <p class="note">
+            A local Qwen 2.5 7B model chose tools over MCP. This trace replays
+            the original date. The live graph recalculates your scenario
+            separately.
+          </p>
+          <div id="steps"></div>
+          <a href="/api/traces">Inspect the three recorded runs</a>
+        </section>
+        <section class="card" id="value">
+          <div class="eyebrow">Pilot economics</div>
+          <h2>Would the workflow pay off?</h2>
+          <p class="note">
+            Change the assumptions to estimate annual review effort. These
+            inputs are illustrative. No customer savings have been measured.
+          </p>
+          <div class="inputs">
+            <label for="volume"
+              >Notices per month<input
+                type="number"
+                id="volume"
+                min="0"
+                max="100000"
+                value="30"
+            /></label>
+            <label for="rate"
+              >Cost per hour (€)<input
+                type="number"
+                id="rate"
+                min="0"
+                max="10000"
+                value="70"
+            /></label>
+            <label for="manual"
+              >Manual minutes<input
+                type="number"
+                id="manual"
+                min="0"
+                max="10080"
+                value="60"
+            /></label>
+            <label for="assisted"
+              >Assisted minutes<input
+                type="number"
+                id="assisted"
+                min="0"
+                max="10080"
+                value="20"
+            /></label>
+          </div>
+          <div class="calc" aria-live="polite">
+            <div id="hours"></div>
+            <strong id="value-eur"></strong>
+            <p id="economics"></p>
+          </div>
+          <details>
+            <summary>How to validate the estimate</summary>
+            <p>
+              Time the same set of historical notices with and without the tool.
+              Include correction time and manual escalations. Compare missed
+              lines and false alarms with an engineer-approved answer set.
+              Subtract integration, operating and maintenance costs before
+              considering a rollout.
+            </p>
+          </details>
+        </section>
+      </div>
+      <section class="method">
+        <h2>Scope of the review</h2>
+        <p>
+          Supplier codes are specific to their vendors. An order line qualifies
+          only if the product uses the changed part, the line is open and its
+          due date is on or after the change. Each line counts once, even when
+          two assemblies share a part. This is a conservative screening rule.
+          Actual exposure would also depend on plant, inventory, lot and
+          revision history.
+        </p>
+        <p>
+          The data are fictional. The graph links supplier notices, a part
+          crosswalk, product structures and sales orders. Every action is a
+          local draft. No order changes or messages leave this page.
+        </p>
+        <div class="links">
+          <a
+            href="https://github.com/hadijannat/change-impact-lab/blob/main/data/ontology.ttl"
+            >RDF ontology</a
+          ><a href="/api/graph">Graph data</a
+          ><a
+            href="https://github.com/hadijannat/change-impact-lab/actions/workflows/check.yml"
+            >Test results</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <span>Engineering change review</span
+        ><span>Independent portfolio project</span>
+      </div>
+    </footer>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="flex">
+        <h2 id="modal-title">Review draft</h2>
+        <button id="close" type="button">Close</button>
+      </div>
+      <p class="note">
+        Review and edit this draft locally. Downloading a copy does not send
+        anything.
+      </p>
+      <textarea
+        id="memo"
+        rows="15"
+        aria-label="Editable review draft"
+      ></textarea>
+      <div class="flex">
+        <button id="save" class="primary" type="button">Download draft</button
+        ><span class="note">Plain text file</span>
+      </div>
+    </dialog>
+  </body>
+</html>

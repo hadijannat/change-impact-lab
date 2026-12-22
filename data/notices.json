@@ -1,0 +1,5 @@
+[
+  {"id":"EC-017","supplier":"VN-2","alias":"NX-17","change":"Seal compound revision","effective":"2027-03-01","description":"The supplier will change the seal material on all new deliveries. Identify products and open order lines that need engineering review."},
+  {"id":"EC-024","supplier":"VN-8","alias":"BR-42","change":"Bearing finish revision","effective":"2027-03-12","description":"The supplier is changing the surface finish. Find open deliveries and assign a product owner to check the revision."},
+  {"id":"EC-031","supplier":"VN-2","alias":"R-04","change":"Unclear ring reference","effective":"2027-03-01","description":"One supplier code appears against two internal part numbers. Request a drawing revision before assigning any orders."}
+]
