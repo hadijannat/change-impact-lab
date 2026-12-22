@@ -77,4 +77,4 @@ The script contacts the local Ollama service on loopback and launches the MCP se
 - Keep human approval on outbound actions. Production use would require tenant-aware authorisation, audit retention, monitoring and organisation-specific access controls.
 - Estimate annual capacity from the difference in review minutes multiplied by notices per year and hourly cost. Subtract deployment and operating costs to calculate a business case. The demo’s default numbers are illustrative.
 
-Independent portfolio exercise developed with Codex assistance. All data are fictional. No employer systems, customer records or proprietary platform APIs were used.
+Independent portfolio exercise. All data are fictional. No employer systems, customer records or proprietary platform APIs were used.
